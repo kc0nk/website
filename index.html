@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c1d">
+  <meta name="description" content="Portofolio interaktif Zhafran Dzaky Adi Kusumo. Jelajahi pulau mini dan temukan dunianya.">
+  <title>Zhafran Dzaky Adi Kusumo · Player Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f5fb;
+      --muted: #a7abc1;
+      --faint: #69708f;
+      --bg: #080c1d;
+      --panel: rgba(18, 23, 48, .86);
+      --line: rgba(186, 195, 255, .13);
+      --mint: #76f5d2;
+      --blue: #70a8ff;
+      --gold: #ffc86c;
+      --pink: #ff8dc3;
+      font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 76% 24%, rgba(71, 82, 167, .19), transparent 31rem),
+        radial-gradient(ellipse at 15% 77%, rgba(46, 117, 126, .09), transparent 28rem),
+        var(--bg);
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+      opacity: .18;
+      background-image: radial-gradient(rgba(213, 222, 255, .75) .7px, transparent .7px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(transparent, #000 20%, #000 82%, transparent);
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; min-width: 0; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; }
+    .brand-avatar { position: relative; display: block; width: 38px; height: 38px; flex: 0 0 auto; overflow: hidden; border: 1px solid rgba(118, 245, 210, .35); border-radius: 11px; background: #202846; box-shadow: 0 0 24px rgba(118, 245, 210, .08); }
+    .brand-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 31%; }
+    .brand-avatar::after { position: absolute; right: 1px; bottom: 1px; width: 7px; height: 7px; border: 1px solid #10152b; border-radius: 50%; background: var(--mint); box-shadow: 0 0 9px rgba(118, 245, 210, .8); content: ''; }
+    .brand-name { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+    .brand-name #header-name { color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+    .brand-caption { color: #959bb8; font-size: 8px; font-weight: 500; letter-spacing: .13em; }
+    .nav { display: flex; align-items: center; gap: 34px; color: #b8bdd1; font-size: 12px; font-weight: 600; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--mint); }
+    .nav .nav-cta { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+    .nav-cta i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 11px rgba(118, 245, 210, .8); }
+    main { padding-top: 45px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(300px, .78fr) minmax(0, 1.22fr); gap: 50px; align-items: center; }
+    .intro { padding: 15px 0 28px; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; margin-bottom: 23px; color: var(--mint); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 17px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5.1vw, 68px); line-height: .99; letter-spacing: -.075em; font-weight: 600; }
+    h1 .name-line { display: block; color: #aeb4ce; font-size: .51em; line-height: 1.2; letter-spacing: -.055em; font-weight: 500; }
+    h1 .title-line { display: block; margin-top: 10px; }
+    h1 .title-line em { color: var(--mint); font-style: normal; }
+    .typing-title { display: inline-block; min-width: 9ch; }
+    .typing-part { display: block; min-height: 1em; }
+    .typing-part:last-child { font-size: .82em; letter-spacing: -.065em; }
+    .typing-caret { display: inline-block; width: .075em; height: .72em; margin-left: .07em; background: var(--mint); vertical-align: -.02em; animation: caret-blink .8s steps(1,end) infinite; }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    .lead { max-width: 450px; margin-bottom: 26px; color: #aeb3c9; font-size: 14px; line-height: 1.8; }
+    .game-wrap { position: relative; min-width: 0; }
+    .game-frame {
+      position: relative;
+      min-height: 470px;
+      overflow: hidden;
+      border: 1px solid rgba(172, 185, 255, .19);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(28, 37, 75, .7), rgba(10, 15, 35, .84));
+      box-shadow: 0 35px 80px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .04);
+      isolation: isolate;
+    }
+    .game-frame::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(58, 93, 146, .14), transparent 57%); content: ''; }
+    .game-topline { position: absolute; z-index: 2; top: 17px; right: 18px; left: 18px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+    .world-label { display: flex; align-items: center; gap: 9px; color: #c2c8dd; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .world-label b { display: grid; width: 21px; height: 21px; place-items: center; border: 1px solid rgba(118, 245, 210, .24); border-radius: 6px; color: var(--mint); font-family: 'Space Grotesk', sans-serif; font-size: 9px; letter-spacing: 0; }
+    .shard-counter { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(255, 200, 108, .17); border-radius: 7px; background: rgba(9, 14, 32, .7); color: #e8d8b9; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+    .shard-icon { width: 8px; height: 11px; background: var(--gold); clip-path: polygon(50% 0, 100% 38%, 67% 100%, 0 62%, 16% 20%); filter: drop-shadow(0 0 5px var(--gold)); }
+    #world { display: block; width: 100%; height: 470px; touch-action: none; }
+    .game-hint { position: absolute; z-index: 2; bottom: 17px; left: 18px; display: flex; align-items: center; gap: 10px; color: #939bb8; font-size: 9px; pointer-events: none; }
+    .keycap { display: inline-grid; width: 19px; height: 19px; place-items: center; border: 1px solid rgba(206, 214, 255, .21); border-radius: 5px; background: rgba(10, 15, 33, .7); color: #e1e5f6; font-family: 'Space Grotesk', sans-serif; font-size: 9px; }
+    .controls { position: absolute; z-index: 3; right: 16px; bottom: 15px; display: grid; grid-template-columns: repeat(3, 33px); grid-template-rows: repeat(2, 30px); gap: 3px; opacity: .72; }
+    .controls button { display: grid; place-items: center; padding: 0; border: 1px solid rgba(192, 201, 255, .18); border-radius: 6px; background: rgba(13, 18, 40, .7); color: #c7cde1; font-size: 12px; cursor: pointer; touch-action: none; }
+    .controls button:active { border-color: var(--mint); background: rgba(118, 245, 210, .16); color: var(--mint); }
+    .controls .up { grid-column: 2; grid-row: 1; }
+    .controls .left { grid-column: 1; grid-row: 2; }
+    .controls .down { grid-column: 2; grid-row: 2; }
+    .controls .right { grid-column: 3; grid-row: 2; }
+    .interact-button { position: absolute; z-index: 3; right: 123px; bottom: 17px; min-height: 26px; padding: 0 9px; border: 1px solid rgba(118, 245, 210, .28); border-radius: 6px; background: rgba(13, 35, 39, .8); color: var(--mint); font-size: 9px; cursor: pointer; }
+    .interact-button span { margin-right: 4px; color: #effffb; }
+    .game-badge { position: absolute; z-index: 3; top: 50%; right: -28px; width: 58px; height: 58px; display: grid; place-items: center; transform: translateY(-50%); border: 1px solid rgba(118, 245, 210, .26); border-radius: 50%; background: rgba(12, 20, 42, .94); box-shadow: 0 0 35px rgba(118, 245, 210, .12); }
+    .game-badge span { color: var(--mint); font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; }
+    .game-badge small { position: absolute; bottom: 7px; color: #8893ad; font-size: 6px; letter-spacing: .12em; }
+    .below-game { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 4px 0; }
+    .objective { display: flex; align-items: center; gap: 10px; color: #9aa1b9; font-size: 10px; }
+    .objective-mark { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid rgba(255, 200, 108, .2); border-radius: 7px; background: rgba(255, 200, 108, .06); color: var(--gold); font-size: 12px; }
+    .objective strong { color: #e1e4f0; font-weight: 600; }
+    .section-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 67px 0 55px; }
+    .strip-card { position: relative; display: flex; min-height: 105px; align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; border: 1px solid rgba(181, 192, 255, .1); border-radius: 12px; background: linear-gradient(130deg, rgba(26, 32, 63, .72), rgba(15, 20, 42, .72)); cursor: pointer; transition: border-color .2s, transform .2s; }
+    .strip-card:hover { transform: translateY(-3px); border-color: rgba(118, 245, 210, .3); }
+    .strip-card::after { position: absolute; right: -29px; bottom: -47px; width: 115px; height: 115px; border: 1px solid rgba(118, 245, 210, .08); border-radius: 26px; transform: rotate(35deg); content: ''; }
+    .strip-icon { position: relative; z-index: 1; width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(118, 245, 210, .18); border-radius: 10px; background: rgba(118, 245, 210, .07); color: var(--mint); font-size: 16px; }
+    .strip-card:nth-child(2) .strip-icon { border-color: rgba(255, 200, 108, .18); background: rgba(255, 200, 108, .07); color: var(--gold); }
+    .strip-card:nth-child(3) .strip-icon { border-color: rgba(112, 168, 255, .18); background: rgba(112, 168, 255, .07); color: var(--blue); }
+    .strip-copy { position: relative; z-index: 1; }
+    .strip-copy small { display: block; margin-bottom: 5px; color: #78809e; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .strip-copy strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; }
+    .strip-arrow { position: absolute; z-index: 1; top: 21px; right: 18px; color: #858da7; font-size: 14px; }
+    footer { display: flex; align-items: center; justify-content: space-between; min-height: 68px; color: #727a96; font-size: 9px; }
+    footer strong { color: #b2b8ce; font-weight: 600; }
+    .footer-right { display: flex; align-items: center; gap: 7px; }
+    .footer-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 9px rgba(118, 245, 210, .7); }
+    .modal-backdrop { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(3, 6, 17, .74); backdrop-filter: blur(9px); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-card { position: relative; width: min(470px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 28px; border: 1px solid rgba(169, 186, 255, .19); border-radius: 15px; background: linear-gradient(145deg, #192141, #10152d); box-shadow: 0 26px 90px rgba(0, 0, 0, .5); transform: translateY(12px) scale(.98); transition: transform .2s; }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-close { position: absolute; top: 15px; right: 15px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(202, 211, 255, .13); border-radius: 8px; background: rgba(255, 255, 255, .035); color: #b5bdd4; font-size: 17px; cursor: pointer; }
+    .modal-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; color: var(--mint); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .modal-card h2 { max-width: 370px; margin-bottom: 11px; font-family: 'Space Grotesk', sans-serif; font-size: 29px; line-height: 1.12; letter-spacing: -.05em; }
+    .modal-card p { margin-bottom: 20px; color: #aeb5cc; font-size: 12px; line-height: 1.75; white-space: pre-line; }
+    .profile-copy-line { display: block; min-height: 1.75em; }
+    .modal-extra { display: flex; flex-wrap: wrap; gap: 7px; }
+    .modal-extra > span { padding: 7px 9px; border: 1px solid rgba(195, 206, 255, .12); border-radius: 6px; background: rgba(255, 255, 255, .035); color: #c0c7dc; font-size: 9px; }
+    .modal-extra .profile-skill { display: inline-flex; align-items: center; gap: 6px; }
+    .profile-skill i { color: var(--mint); font-style: normal; font-size: 11px; line-height: 1; }
+    .toast { position: fixed; z-index: 30; right: 24px; bottom: 24px; padding: 11px 15px; border: 1px solid rgba(118, 245, 210, .3); border-radius: 8px; background: #122b2b; color: #cffff2; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 1000px) {
+      .shell { width: min(100% - 42px, 780px); }
+      .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+      .intro { padding: 14px 0 8px; }
+      .intro h1 { max-width: 660px; }
+      .lead { max-width: 570px; }
+      .intro-foot { margin-top: 23px; }
+      .game-frame, #world { min-height: 0; height: min(58vw, 470px); }
+      .game-badge { right: -18px; width: 48px; height: 48px; }
+      .section-strip { margin-top: 43px; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 34px); }
+      .topbar { height: 67px; }
+      .brand { gap: 8px; }
+      .brand-avatar { width: 32px; height: 32px; border-radius: 9px; }
+      .brand-name #header-name { font-size: 10px; }
+      .brand-caption { font-size: 7px; }
+      .nav { gap: 14px; font-size: 10px; }
+      .nav a:nth-child(2) { display: none; }
+      .nav .nav-cta { padding: 7px 9px; border: 1px solid rgba(118, 245, 210, .2); border-radius: 7px; }
+      main { padding-top: 25px; }
+      .intro { padding-bottom: 4px; }
+      .eyebrow { margin-bottom: 17px; font-size: 8px; }
+      h1 { font-size: clamp(42px, 11vw, 62px); }
+      h1 .name-line { font-size: .45em; }
+      .lead { margin-bottom: 18px; font-size: 12px; }
+      .game-frame { border-radius: 12px; }
+      .game-frame, #world { height: 65vw; min-height: 290px; max-height: 390px; }
+      .game-topline { top: 12px; right: 11px; left: 11px; }
+      .world-label { gap: 6px; font-size: 8px; }
+      .game-hint { bottom: 12px; left: 12px; gap: 6px; max-width: 170px; font-size: 8px; }
+      .game-hint .keycap:nth-of-type(n+3) { display: none; }
+      .controls { right: 9px; bottom: 9px; transform: scale(.82); transform-origin: bottom right; }
+      .interact-button { right: 92px; bottom: 12px; }
+      .game-badge { top: 50px; right: 11px; bottom: auto; width: 36px; height: 36px; transform: none; }
+      .game-badge span { font-size: 13px; }
+      .game-badge small { bottom: 3px; font-size: 5px; }
+      .below-game { align-items: flex-start; padding-top: 12px; }
+      .objective { font-size: 9px; }
+      .section-strip { grid-template-columns: 1fr; gap: 8px; margin: 30px 0 30px; }
+      .strip-card { min-height: 76px; padding: 13px 15px; }
+      .strip-icon { width: 34px; height: 34px; }
+      .strip-arrow { top: 17px; }
+      footer { min-height: 60px; font-size: 8px; }
+      .footer-right { max-width: 125px; justify-content: flex-end; text-align: right; }
+      .modal-card { padding: 24px 20px; }
+      .modal-card h2 { font-size: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Beranda Zhafran Dzaky A.K">
+        <span class="brand-avatar"><img src="assets/zhafran-avatar.jpeg" alt="Foto profil Zhafran"></span>
+        <span class="brand-name"><span id="header-name">ZHAFRAN DZAKY A.K</span><span class="brand-caption">PLAYER PORTFOLIO</span></span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#" data-open="profile">Profil</a>
+        <a href="#" data-open="work">Karya</a>
+        <a href="#" data-open="contact" class="nav-cta"><i></i> Kontak</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero-grid" aria-labelledby="hero-title">
+        <div class="intro">
+          <div class="eyebrow">Level 01 <span style="color:#66708f">·</span> Profil pemain</div>
+          <h1 id="hero-title">
+            <span class="name-line" id="hero-name">Zhafran Dzaky Adi Kusumo</span>
+            <span class="title-line"><em class="typing-title" aria-label="HIDUP DARI KETERBATASAN"><span class="typing-part" id="typing-first" aria-hidden="true">HIDUP DARI</span><span class="typing-part" id="typing-second" aria-hidden="true">KETERBATASAN</span></em><span class="typing-caret" aria-hidden="true"></span></span>
+          </h1>
+          <p class="lead">Selamat datang di Portofolio ZHAFRAN DZAKY A.K</p>
+        </div>
+
+        <div class="game-wrap" id="game-section">
+          <div class="game-frame">
+            <div class="game-topline">
+              <div class="world-label"><b>01</b> HOME ISLAND</div>
+              <div class="shard-counter"><i class="shard-icon"></i><span>SHARDS</span><span id="shard-count">0 dari 3</span></div>
+            </div>
+            <canvas id="world" aria-label="Pulau mini interaktif. Gunakan tombol arah atau WASD untuk menggerakkan karakter, lalu tekan E di dekat terminal."></canvas>
+            <div class="game-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>gerak</span><span style="color:#444e6d">·</span><span class="keycap">E</span><span>buka</span></div>
+            <button class="interact-button" id="interact-button"><span>E</span> Interaksi</button>
+            <div class="controls" aria-label="Kontrol gerakan">
+              <button class="up" data-direction="up" aria-label="Atas">↑</button>
+              <button class="left" data-direction="left" aria-label="Kiri">←</button>
+              <button class="down" data-direction="down" aria-label="Bawah">↓</button>
+              <button class="right" data-direction="right" aria-label="Kanan">→</button>
+            </div>
+          </div>
+          <div class="game-badge" aria-hidden="true"><span>✦</span><small>EXPLORE</small></div>
+          <div class="below-game">
+            <div class="objective"><span class="objective-mark">⌖</span><span><strong>Misi:</strong> temukan tiga shard bercahaya</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-strip" aria-label="Jelajahi isi portofolio">
+        <button class="strip-card" data-open="profile">
+          <span class="strip-icon">◈</span><span class="strip-copy"><small>Terminal 01</small><strong>Profil pemain</strong></span><span class="strip-arrow">↗</span>
+        </button>
+        <button class="strip-card" data-open="work">
+          <span class="strip-icon">✦</span><span class="strip-copy"><small>Terminal 02</small><strong>Ruang karya</strong></span><span class="strip-arrow">↗</span>
+        </button>
+        <button class="strip-card" data-open="contact">
+          <span class="strip-icon">⌁</span><span class="strip-copy"><small>Terminal 03</small><strong>Hubungi pemain</strong></span><span class="strip-arrow">↗</span>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <span>Dibuat untuk <strong id="footer-name">Zhafran Dzaky Adi Kusumo</strong></span>
+      <span class="footer-right"><i class="footer-dot"></i> TERIMAKASIH</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal" role="presentation" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Tutup">×</button>
+      <div class="modal-kicker" id="modal-kicker">Terminal terakses</div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-copy"></p>
+      <div class="modal-extra" id="modal-extra"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="game-music" src="assets/audio/music/aura-phonk.m4a" preload="auto" autoplay loop></audio>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('world');
+      const ctx = canvas.getContext('2d');
+      const shardCount = document.getElementById('shard-count');
+      const modal = document.getElementById('modal');
+      const toast = document.getElementById('toast');
+      const gameMusic = document.getElementById('game-music');
+      const keys = new Set();
+      const touchKeys = new Set();
+      let width = 0, height = 0, unit = 1, dpr = 1, lastTime = 0, elapsed = 0;
+      let toastTimer = 0;
+      let effects = [], trailTimer = 0;
+      const player = { x: 49, y: 54, bob: 0, facing: 1 };
+      const defaultProfile = {
+        name: 'Zhafran Dzaky Adi Kusumo',
+        bio: 'Alamat: Jawa Timur, Situbondo\nKeahlian:'
+      };
+      const profile = { ...defaultProfile };
+      const profileSkills = [
+        ['Crypto', '◇'],
+        ['Reverse engineering', '⌕'],
+        ['Foren', '◉'],
+        ['OSINT', '◎'],
+        ['Misc', '✦'],
+        ['Pwn', '⚡'],
+        ['Ngoding', '{ }'],
+        ['AI LLM', '✧'],
+        ['Lain-lain', '+']
+      ];
+
+      const nodes = [
+        { id: 'profile', x: 29, y: 42, label: 'PROFIL', icon: '◈', color: '#76f5d2' },
+        { id: 'work', x: 71, y: 37, label: 'KARYA', icon: '✦', color: '#ffc86c' },
+        { id: 'contact', x: 53, y: 73, label: 'KONTAK', icon: '⌁', color: '#70a8ff' }
+      ];
+      const nodeContent = {
+        profile: {
+          kicker: 'PLAYER CARD · 001',
+          title: 'Zhafran Dzaky Adi Kusumo',
+          copy: 'Alamat: Jawa Timur, Situbondo\nKeahlian:',
+          tags: ['Player profile', 'Level 01', 'Indonesia']
+        },
+        work: {
+          kicker: 'CREATIVE ARCHIVE · 002',
+          title: 'Mini Island Portfolio',
+          copy: 'Pulau ini adalah karya interaktif yang bisa dimainkan langsung. Bergerak dengan tombol WASD atau kontrol arah, kumpulkan shard, lalu dekati terminal dan tekan E untuk membuka isinya.',
+          tags: ['Mini game', 'Interactive web', 'Explore to play']
+        },
+        contact: {
+          kicker: 'CONNECTION POINT · 003',
+          title: 'Terima kasih sudah mampir.',
+          copy: 'Senang bisa berbagi ruang kecil ini. Terminal kontak siap menjadi tempat untuk menambahkan email atau tautan sosial pilihan Zhafran.',
+          tags: ['Zhafran Dzaky Adi Kusumo', 'See you in the next level']
+        }
+      };
+
+      const island = [[50, 5], [78, 15], [91, 31], [96, 50], [88, 70], [70, 86], [50, 95], [29, 87], [12, 71], [5, 50], [13, 30], [30, 15]];
+      const shards = [
+        { x: 47, y: 24, got: false, phase: .2 },
+        { x: 80, y: 57, got: false, phase: 1.9 },
+        { x: 24, y: 67, got: false, phase: 3.7 }
+      ];
+      const trees = [[17, 45, 1], [78, 27, .85], [77, 72, 1.1], [32, 78, .9], [45, 14, .75], [20, 34, .7], [67, 80, .8]];
+      const rocks = [[20, 60], [84, 44], [37, 22], [61, 17], [38, 88], [86, 64]];
+      const stars = Array.from({ length: 75 }, (item, i) => {
+        const seed = Math.sin(i * 927.1 + 4.17) * 43758.5453;
+        const seed2 = Math.sin(i * 71.7 + 9.7) * 12515.234;
+        return { x: (seed - Math.floor(seed)) * 1000, y: (seed2 - Math.floor(seed2)) * 470, r: .5 + ((i * 17) % 7) / 10, phase: i * .61 };
+      });
+
+      function project(x, y) {
+        return { x: width / 2 + (x - y) * unit, y: height * .52 + (x + y - 100) * unit * .67 };
+      }
+      function pathWorld(points, offsetY = 0) {
+        ctx.beginPath();
+        points.forEach(([x, y], i) => {
+          const p = project(x, y);
+          if (i === 0) ctx.moveTo(p.x, p.y + offsetY); else ctx.lineTo(p.x, p.y + offsetY);
+        });
+        ctx.closePath();
+      }
+      function poly(points, fill, stroke, lineWidth = 1) {
+        ctx.beginPath();
+        points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+      }
+      function roundedRect(x, y, w, h, r, fill, stroke) {
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+      function drawBox(x, y, w, d, h, top, sideA, sideB) {
+        const a = { x: x - w / 2, y: y - d * .43 };
+        const b = { x: x, y: y - d * .43 + d * .52 };
+        const c = { x: x + w / 2, y: y - d * .43 };
+        const back = { x, y: y - d * .43 - d * .52 };
+        const downA = { x: a.x, y: a.y + h }, downB = { x: b.x, y: b.y + h }, downC = { x: c.x, y: c.y + h };
+        poly([a, b, downB, downA], sideA, null);
+        poly([b, c, downC, downB], sideB, null);
+        poly([back, a, b, c], top, 'rgba(255,255,255,.09)', .7);
+      }
+      function drawBackground(now) {
+        const g = ctx.createLinearGradient(0, 0, width, height);
+        g.addColorStop(0, '#121a3b'); g.addColorStop(.5, '#0d1531'); g.addColorStop(1, '#0a1026');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
+        const glow = ctx.createRadialGradient(width * .51, height * .48, 4, width * .51, height * .48, width * .56);
+        glow.addColorStop(0, 'rgba(53,100,141,.22)'); glow.addColorStop(1, 'rgba(8,13,30,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
+        stars.forEach(s => {
+          const alpha = .28 + (Math.sin(now * .001 + s.phase) + 1) * .2;
+          ctx.globalAlpha = alpha; ctx.fillStyle = '#c9dbff'; ctx.beginPath(); ctx.arc(s.x / 1000 * width, s.y / 470 * height, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        // faint orbital lines behind the island
+        ctx.save(); ctx.translate(width * .5, height * .53); ctx.strokeStyle = 'rgba(125,159,220,.07)'; ctx.lineWidth = 1;
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(0, 0, width * (.35 + i * .045), height * (.18 + i * .025), -.1, .1, Math.PI * 1.75); ctx.stroke(); }
+        ctx.restore();
+      }
+      function drawIsland() {
+        const bottom = island.map(([x, y]) => { const p = project(x, y); return { x: p.x, y: p.y + unit * 5.1 }; });
+        // Floating stone layers
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.38)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 15;
+        poly(bottom, '#111a3a', 'rgba(105,143,204,.32)', 1.5); ctx.restore();
+        for (let i = 0; i < island.length; i++) {
+          const a = island[i], b = island[(i + 1) % island.length];
+          const pa = project(a[0], a[1]), pb = project(b[0], b[1]);
+          const ba = { x: pa.x, y: pa.y + unit * 5.1 }, bb = { x: pb.x, y: pb.y + unit * 5.1 };
+          const edgeFill = (pa.y + pb.y) / 2 > height * .52 ? '#152649' : '#101a38';
+          poly([pa, pb, bb, ba], edgeFill, 'rgba(110,150,211,.18)', .8);
+        }
+        const floor = ctx.createLinearGradient(0, height * .32, width, height * .78);
+        floor.addColorStop(0, '#24475a'); floor.addColorStop(.48, '#1d3d51'); floor.addColorStop(1, '#163348');
+        pathWorld(island); ctx.fillStyle = floor; ctx.fill();
+        ctx.save(); pathWorld(island); ctx.clip();
+        // checkerlike etched lines on the surface
+        ctx.strokeStyle = 'rgba(134,207,205,.06)'; ctx.lineWidth = 1;
+        for (let k = 9; k < 100; k += 8) {
+          let p1 = project(k, 5), p2 = project(k, 95), p3 = project(5, k), p4 = project(95, k);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+        }
+        const patch = ctx.createRadialGradient(width * .5, height * .53, 10, width * .5, height * .53, width * .35);
+        patch.addColorStop(0, 'rgba(95,174,144,.12)'); patch.addColorStop(1, 'rgba(13,31,48,0)');
+        ctx.fillStyle = patch; ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+        pathWorld(island); ctx.strokeStyle = 'rgba(122,241,216,.48)'; ctx.lineWidth = 1.3; ctx.shadowColor = 'rgba(118,245,210,.45)'; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+        // small glowing seam crystals around the rim
+        [[9,48],[17,27],[31,16],[72,15],[89,31],[90,68],[69,85],[35,84]].forEach(([x,y],i) => {
+          const p = project(x,y); ctx.fillStyle = i % 2 ? 'rgba(118,245,210,.55)' : 'rgba(112,168,255,.58)';
+          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(p.x,p.y,1.4,0,Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+        });
+      }
+      function drawPath() {
+        const pts = [[50,50],[39,43],[29,42],[44,46],[56,44],[71,37],[57,53],[53,73]];
+        ctx.beginPath(); pts.forEach(([x,y],i) => { const p = project(x,y); i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y); });
+        ctx.setLineDash([2.5, 5]); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(165,220,203,.35)'; ctx.stroke(); ctx.setLineDash([]);
+      }
+      function drawTree(x, y, scale) {
+        const p = project(x, y); const s = unit * scale * 3.7;
+        ctx.fillStyle = 'rgba(4,10,23,.32)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + s * .2, s * .9, s * .36, -.3, 0, Math.PI * 2); ctx.fill();
+        drawBox(p.x, p.y - s * .28, s * .42, s * .48, s * .7, '#a78c6e', '#705b53', '#554b4f');
+        drawBox(p.x, p.y - s * 1.1, s * 1.15, s * .88, s * .72, '#4bbd91', '#2c806d', '#23665f');
+        drawBox(p.x - s * .08, p.y - s * 1.82, s * .78, s * .68, s * .72, '#76dfb1', '#359b7d', '#287967');
+        ctx.fillStyle = 'rgba(178,255,220,.75)'; ctx.fillRect(p.x - s*.16, p.y - s*2.15, Math.max(2,s*.1), Math.max(2,s*.1));
+      }
+      function drawRock(x, y, i) {
+        const p = project(x,y), s = unit * (1.45 + (i % 3) * .25);
+        ctx.fillStyle = 'rgba(4,10,23,.25)'; ctx.beginPath(); ctx.ellipse(p.x,p.y+2,s*.9,s*.35,0,0,Math.PI*2); ctx.fill();
+        drawBox(p.x, p.y - s*.18, s*1.15, s*.7, s*.48, '#8299a4', '#465b70', '#344b62');
+      }
+      function drawTerminal(node, now) {
+        const p = project(node.x, node.y), s = unit * 3.2;
+        const pulse = 1 + Math.sin(now * .003 + node.x) * .08;
+        ctx.save(); ctx.globalAlpha = .35 + .11 * Math.sin(now * .003 + node.y);
+        ctx.strokeStyle = node.color; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, s * .95 * pulse, s * .42 * pulse, 0, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = 'rgba(2,9,20,.35)'; ctx.beginPath(); ctx.ellipse(p.x,p.y+3,s*.83,s*.34,0,0,Math.PI*2); ctx.fill();
+        drawBox(p.x, p.y - s*.3, s*1.34, s*.9, s*.58, '#476078', '#26364d', '#1b2943');
+        // floating holographic plaque
+        const hy = p.y - s * 1.55 - Math.sin(now*.002 + node.y) * 2;
+        ctx.shadowColor = node.color; ctx.shadowBlur = 14;
+        roundedRect(p.x - s*.46, hy - s*.42, s*.92, s*.72, 5, 'rgba(20,39,58,.95)', node.color);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = node.color; ctx.font = `700 ${Math.max(9, s*.42)}px 'DM Sans',sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(node.icon, p.x, hy - s*.04);
+        ctx.font = `700 ${Math.max(7, s*.24)}px 'DM Sans',sans-serif`; ctx.fillStyle = '#dbe7ee'; ctx.letterSpacing = '1px'; ctx.fillText(node.label, p.x, p.y - s*2.12);
+        // tiny beacon
+        ctx.strokeStyle = node.color; ctx.globalAlpha = .5; ctx.beginPath(); ctx.moveTo(p.x,p.y-s*1.25); ctx.lineTo(p.x,hy+s*.25); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      function drawShard(shard, now) {
+        if (shard.got) return;
+        const p = project(shard.x, shard.y), s = unit * 2.2, bob = Math.sin(now*.003 + shard.phase)*4;
+        ctx.save(); ctx.translate(p.x, p.y - s * 1.35 + bob); ctx.rotate(Math.sin(now*.002 + shard.phase)*.25);
+        ctx.shadowColor = '#ffc86c'; ctx.shadowBlur = 15;
+        poly([{x:0,y:-s*.42},{x:s*.3,y:-s*.08},{x:s*.17,y:s*.38},{x:-s*.22,y:s*.23},{x:-s*.28,y:-s*.16}], '#ffd67d', '#fff1b4', 1);
+        ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(-s*.06,-s*.12,Math.max(1,s*.05),0,Math.PI*2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = 'rgba(255,200,108,.45)'; ctx.beginPath(); ctx.ellipse(p.x,p.y,unit*.5,unit*.2,0,0,Math.PI*2); ctx.fill();
+      }
+      function drawPlayer(now) {
+        const p = project(player.x, player.y); const s = unit * (width < 500 ? 7 : 5.4);
+        const moving = keys.size || touchKeys.size;
+        const bob = moving ? Math.sin(now * .014) * 1.9 : Math.sin(now * .0022) * 1.1;
+        player.bob = bob;
+        ctx.fillStyle = 'rgba(3,9,22,.42)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 3, s*.63, s*.28, 0, 0, Math.PI*2); ctx.fill();
+        const block = (x, y, w, h, depth, front, side, top) => {
+          const d = depth, skew = d * .34;
+          poly([{x,y},{x:x+d,y:y-skew},{x:x+w+d,y:y-skew},{x:x+w,y}], top, 'rgba(255,255,255,.2)', .65);
+          poly([{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}], front, 'rgba(10,17,35,.38)', .65);
+          poly([{x:x+w,y},{x:x+w+d,y:y-skew},{x:x+w+d,y:y+h-skew},{x:x+w,y:y+h}], side, 'rgba(10,17,35,.38)', .65);
+        };
+        const ground = p.y + bob;
+        // Separate rectangular limbs and torso give the avatar a classic block figure silhouette.
+        block(p.x-s*.34,ground-s*.62,s*.29,s*.56,s*.13,'#577ce4','#3554ad','#86a4fa');
+        block(p.x+s*.05,ground-s*.62,s*.29,s*.56,s*.13,'#6489ed','#3c5db8','#91aafa');
+        block(p.x-s*.37,ground-s*.12,s*.34,s*.15,s*.12,'#e2eaf5','#9baecc','#fff0cf');
+        block(p.x+s*.04,ground-s*.12,s*.34,s*.15,s*.12,'#d4e0f2','#859bbd','#eaf2ff');
+        block(p.x-s*.39,ground-s*1.37,s*.78,s*.75,s*.16,'#43d5ae','#208878','#91f4d6');
+        block(p.x-s*.65,ground-s*1.31,s*.25,s*.66,s*.12,'#f1c18e','#bc805c','#ffe0ae');
+        block(p.x+s*.4,ground-s*1.31,s*.25,s*.66,s*.12,'#f1c18e','#bc805c','#ffe0ae');
+        // Square head, dark block hair, and a small readable pixel face.
+        block(p.x-s*.3,ground-s*2.08,s*.6,s*.61,s*.13,'#ffd273','#ce9250','#ffe5a0');
+        block(p.x-s*.33,ground-s*2.15,s*.66,s*.17,s*.12,'#574267','#392c4b','#80608a');
+        block(p.x+s*.15,ground-s*2.03,s*.18,s*.22,s*.08,'#574267','#392c4b','#70547d');
+        ctx.fillStyle = '#493445';
+        ctx.fillRect(p.x-s*.16,ground-s*1.83,Math.max(1.5,s*.07),Math.max(1.5,s*.07));
+        ctx.fillRect(p.x+s*.065,ground-s*1.83,Math.max(1.5,s*.07),Math.max(1.5,s*.07));
+        ctx.strokeStyle = '#8e4d43'; ctx.lineWidth = Math.max(.8,s*.04); ctx.beginPath();
+        ctx.moveTo(p.x-s*.075,ground-s*1.68); ctx.lineTo(p.x+s*.075,ground-s*1.68); ctx.stroke();
+        // player aura ring
+        ctx.strokeStyle = 'rgba(118,245,210,.36)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(p.x, p.y + s*.08, s*.78, s*.34, 0, 0, Math.PI*2); ctx.stroke();
+      }
+      function worldDistance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+      function pointInPolygon(x, y, polyPoints) {
+        let inside = false;
+        for (let i = 0, j = polyPoints.length - 1; i < polyPoints.length; j = i++) {
+          const xi = polyPoints[i][0], yi = polyPoints[i][1], xj = polyPoints[j][0], yj = polyPoints[j][1];
+          if (((yi > y) !== (yj > y)) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+      }
+      function update(dt) {
+        let dx = 0, dy = 0;
+        if (keys.has('a') || keys.has('arrowleft') || touchKeys.has('left')) dx -= 1;
+        if (keys.has('d') || keys.has('arrowright') || touchKeys.has('right')) dx += 1;
+        if (keys.has('w') || keys.has('arrowup') || touchKeys.has('up')) dy -= 1;
+        if (keys.has('s') || keys.has('arrowdown') || touchKeys.has('down')) dy += 1;
+        if (dx || dy) {
+          const n = Math.hypot(dx,dy); dx /= n; dy /= n;
+          const nx = player.x + dx * dt * 19, ny = player.y + dy * dt * 19;
+          if (pointInPolygon(nx, player.y, island)) player.x = nx;
+          if (pointInPolygon(player.x, ny, island)) player.y = ny;
+          if (dx) player.facing = dx > 0 ? 1 : -1;
+          trailTimer += dt;
+          if (trailTimer > .1) {
+            const p = project(player.x, player.y);
+            effects.push({ x:p.x, y:p.y-2, vx:(Math.random()-.5)*13, vy:-8-Math.random()*13, life:.32, max:.32, size:1.5, color:'#76f5d2' });
+            trailTimer = 0;
+          }
+        } else {
+          trailTimer = 0;
+        }
+        shards.forEach(shard => {
+          if (!shard.got && worldDistance(player, shard) < 5.3) {
+            const shardPos = project(shard.x, shard.y);
+            spawnBurst(shardPos.x, shardPos.y-unit, '#ffc86c', 20);
+            shard.got = true; shardCount.textContent = `${shards.filter(s => s.got).length} dari 3`;
+            showToast('Shard ditemukan! ✦');
+            if (shards.every(s => s.got)) setTimeout(() => showToast('Misi selesai. Semua shard terkumpul!'), 600);
+          }
+        });
+        effects = effects.filter(effect => effect.life > 0);
+        effects.forEach(effect => {
+          effect.x += effect.vx * dt; effect.y += effect.vy * dt; effect.vy += 18 * dt; effect.life -= dt;
+        });
+      }
+      function spawnBurst(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.PI * 2 * i / count + Math.random() * .3;
+          const speed = 20 + Math.random() * 44;
+          const life = .42 + Math.random() * .35;
+          effects.push({ x, y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed-12, life, max:life, size:1.2+Math.random()*2.4, color });
+        }
+      }
+      function drawEffects() {
+        effects.forEach(effect => {
+          ctx.globalAlpha = Math.max(0,effect.life/effect.max);
+          ctx.fillStyle = effect.color; ctx.shadowColor = effect.color; ctx.shadowBlur = 9;
+          ctx.beginPath(); ctx.arc(effect.x,effect.y,effect.size,0,Math.PI*2); ctx.fill();
+        });
+        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      }
+      function render(now) {
+        if (!width || !height) return;
+        const dt = Math.min(.04, Math.max(0, (now - (lastTime || now)) / 1000)); lastTime = now; elapsed = now;
+        update(dt);
+        drawBackground(now); drawIsland(); drawPath();
+        const items = [
+          ...trees.map(t => ({ type: 'tree', x: t[0], y: t[1], data: t })),
+          ...rocks.map((r,i) => ({ type: 'rock', x: r[0], y: r[1], data: [r[0],r[1],i] })),
+          ...shards.filter(s => !s.got).map(s => ({ type:'shard',x:s.x,y:s.y,data:s })),
+          ...nodes.map(n => ({ type:'terminal',x:n.x,y:n.y,data:n })),
+          { type:'player',x:player.x,y:player.y,data:null }
+        ].sort((a,b) => a.x+a.y - b.x-b.y);
+        items.forEach(item => {
+          if (item.type === 'tree') drawTree(...item.data);
+          else if (item.type === 'rock') drawRock(...item.data);
+          else if (item.type === 'shard') drawShard(item.data, now);
+          else if (item.type === 'terminal') drawTerminal(item.data, now);
+          else drawPlayer(now);
+        });
+        drawEffects();
+        requestAnimationFrame(render);
+      }
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2); width = rect.width; height = rect.height;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        unit = Math.min(width / 205, height / 123);
+      }
+      let profileCycleTimer = 0;
+      let profileCycleToken = 0;
+      function stopProfileCycle() {
+        profileCycleToken++;
+        clearTimeout(profileCycleTimer);
+        profileCycleTimer = 0;
+      }
+      function startProfileCycle(segments) {
+        stopProfileCycle();
+        const token = profileCycleToken;
+        const total = segments.reduce((sum, segment) => sum + segment.text.length, 0);
+        let position = 0;
+        let erasing = false;
+        const paint = () => {
+          let remaining = position;
+          segments.forEach(segment => {
+            const visible = Math.max(0, Math.min(segment.text.length, remaining));
+            segment.target.textContent = segment.text.slice(0, visible);
+            if (segment.container) segment.container.hidden = visible === 0;
+            remaining -= visible;
+          });
+        };
+        const step = () => {
+          if (token !== profileCycleToken || !modal.classList.contains('open')) return;
+          if (!erasing) {
+            position++;
+            paint();
+            if (position >= total) {
+              erasing = true;
+              profileCycleTimer = setTimeout(step, 1600);
+              return;
+            }
+            profileCycleTimer = setTimeout(step, 34);
+          } else {
+            position--;
+            paint();
+            if (position <= 0) {
+              erasing = false;
+              profileCycleTimer = setTimeout(step, 500);
+              return;
+            }
+            profileCycleTimer = setTimeout(step, 20);
+          }
+        };
+        paint();
+        profileCycleTimer = setTimeout(step, 260);
+      }
+      function openPanel(id) {
+        if (!nodeContent[id]) return;
+        stopProfileCycle();
+        const item = id === 'profile' ? {
+          ...nodeContent.profile,
+          title: profile.name || defaultProfile.name,
+          copy: profile.bio || 'Profil pemain ini siap dilengkapi dengan cerita dan informasi pilihanmu.',
+          tags: profileSkills.map(([skill]) => skill)
+        } : nodeContent[id];
+        const kicker = document.getElementById('modal-kicker');
+        const title = document.getElementById('modal-title');
+        const copy = document.getElementById('modal-copy');
+        const extra = document.getElementById('modal-extra');
+        extra.replaceChildren();
+        if (id === 'profile') {
+          const segments = [];
+          kicker.textContent = ''; kicker.setAttribute('aria-label', item.kicker);
+          title.textContent = ''; title.setAttribute('aria-label', item.title);
+          segments.push({ target: kicker, text: item.kicker }, { target: title, text: item.title });
+          copy.replaceChildren(); copy.setAttribute('aria-label', item.copy);
+          item.copy.split('\n').forEach(line => {
+            const lineNode = document.createElement('span');
+            lineNode.className = 'profile-copy-line';
+            copy.append(lineNode);
+            segments.push({ target: lineNode, text: line });
+          });
+          extra.setAttribute('aria-label', `Keahlian: ${item.tags.join(', ')}`);
+          extra.setAttribute('aria-live', 'off');
+          item.tags.forEach(tag => {
+            const chip = document.createElement('span');
+            chip.className = 'profile-skill';
+            chip.hidden = true;
+            chip.setAttribute('aria-hidden', 'true');
+            const [label, icon] = profileSkills.find(([skill]) => skill === tag) || [tag, '✦'];
+            const mark = document.createElement('i');
+            mark.textContent = icon;
+            const text = document.createElement('span');
+            chip.append(mark, text);
+            extra.append(chip);
+            segments.push({ target: text, text: label, container: chip });
+          });
+          startProfileCycle(segments);
+        } else {
+          kicker.textContent = item.kicker; kicker.removeAttribute('aria-label');
+          title.textContent = item.title; title.removeAttribute('aria-label');
+          copy.textContent = item.copy; copy.removeAttribute('aria-label');
+          extra.removeAttribute('aria-label');
+          extra.removeAttribute('aria-live');
+          item.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.textContent = tag;
+            extra.append(span);
+          });
+        }
+        spawnBurst(width*.5,height*.48,id === 'work' ? '#ffc86c' : id === 'profile' ? '#76f5d2' : '#70a8ff', 8);
+        modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+        document.getElementById('modal-close').focus();
+      }
+      function closePanel() { stopProfileCycle(); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+      function renderProfile() {
+        const name = profile.name || defaultProfile.name;
+        document.getElementById('hero-name').textContent = name;
+        const nameParts = name.trim().split(/\s+/);
+        const initials = nameParts.slice(2).map(part => part[0]).join('.');
+        document.getElementById('header-name').textContent = `${nameParts.slice(0, 2).join(' ')}${initials ? ` ${initials}` : ''}`.toUpperCase();
+        document.getElementById('footer-name').textContent = name;
+      }
+      function startTypingTitle() {
+        const firstLine = 'HIDUP DARI';
+        const secondLine = 'KETERBATASAN';
+        const first = document.getElementById('typing-first');
+        const second = document.getElementById('typing-second');
+        const caret = document.querySelector('.typing-caret');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          first.textContent = firstLine;
+          second.textContent = secondLine;
+          caret.hidden = true;
+          return;
+        }
+        const total = firstLine.length + secondLine.length;
+        let count = 0;
+        let erasing = false;
+        const paint = () => {
+          first.textContent = firstLine.slice(0, Math.min(count, firstLine.length));
+          second.textContent = secondLine.slice(0, Math.max(0, count - firstLine.length));
+        };
+        const step = () => {
+          if (!erasing) {
+            count++;
+            paint();
+            if (count >= total) {
+              erasing = true;
+              setTimeout(step, 1450);
+              return;
+            }
+            setTimeout(step, 85);
+          } else {
+            count--;
+            paint();
+            if (count <= 0) {
+              erasing = false;
+              setTimeout(step, 450);
+              return;
+            }
+            setTimeout(step, 42);
+          }
+        };
+        first.textContent = '';
+        second.textContent = '';
+        setTimeout(step, 350);
+      }
+      function showToast(message) {
+        toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+      }
+      function removeMusicGestureListeners() {
+        document.removeEventListener('pointerdown', startMusicFromGesture, true);
+        document.removeEventListener('keydown', startMusicFromGesture, true);
+      }
+      async function playMusic() {
+        try {
+          await gameMusic.play();
+          removeMusicGestureListeners();
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      function startMusicFromGesture(event) {
+        playMusic();
+      }
+      function nearestNode() {
+        return nodes.map(node => ({ node, distance: worldDistance(player, node) })).sort((a,b) => a.distance-b.distance)[0];
+      }
+      function interact() {
+        const nearest = nearestNode();
+        if (nearest && nearest.distance < 17) openPanel(nearest.node.id);
+        else showToast('Dekati terminal bercahaya untuk berinteraksi.');
+      }
+
+      document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', event => { event.preventDefault(); openPanel(el.dataset.open); }));
+      document.getElementById('modal-close').addEventListener('click', closePanel);
+      modal.addEventListener('click', event => { if (event.target === modal) closePanel(); });
+      document.addEventListener('keydown', event => {
+        const key = event.key.toLowerCase();
+        if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(key) && !modal.classList.contains('open')) event.preventDefault();
+        if (key === 'escape') closePanel();
+        if (key === 'e' && !modal.classList.contains('open')) interact();
+        keys.add(key);
+      });
+      document.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
+      window.addEventListener('blur', () => { keys.clear(); touchKeys.clear(); });
+      document.getElementById('interact-button').addEventListener('click', interact);
+      document.querySelectorAll('[data-direction]').forEach(button => {
+        const dir = button.dataset.direction;
+        button.addEventListener('pointerdown', event => { event.preventDefault(); button.setPointerCapture(event.pointerId); touchKeys.add(dir); });
+        ['pointerup','pointercancel','lostpointercapture'].forEach(type => button.addEventListener(type, () => touchKeys.delete(dir)));
+      });
+      canvas.addEventListener('click', event => {
+        const rect = canvas.getBoundingClientRect(), sx = event.clientX - rect.left, sy = event.clientY - rect.top;
+        const target = nodes.map(node => { const p = project(node.x,node.y); return { node, distance: Math.hypot(sx-p.x, sy-(p.y-unit*1.55)) }; }).sort((a,b) => a.distance-b.distance)[0];
+        if (target && target.distance < Math.max(34,unit*1.5)) openPanel(target.node.id);
+      });
+      window.addEventListener('resize', resize, { passive: true });
+      gameMusic.volume = .45;
+      playMusic().then(playing => {
+        if (!playing) {
+          document.addEventListener('pointerdown', startMusicFromGesture, true);
+          document.addEventListener('keydown', startMusicFromGesture, true);
+        }
+      });
+      renderProfile();
+      startTypingTitle();
+      resize(); requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
