@@ -169,6 +169,13 @@
     .modal-achievement-link:hover { box-shadow: 0 10px 24px rgba(3, 8, 20, .3); }
     .modal-achievement-link img { display: block; width: 100%; max-height: min(62vh, 620px); object-fit: contain; }
     @media (prefers-reduced-motion: reduce) { .modal-achievement-link { opacity: 1; transform: none; translate: none; transition: none; animation: none; } }
+    .modal-contact-links { display: grid; gap: 10px; margin-top: 14px; }
+    .modal-contact-links[hidden] { display: none; }
+    .modal-contact-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 15px; border: 1px solid rgba(195, 206, 255, .13); border-radius: 9px; background: rgba(255, 255, 255, .035); text-decoration: none; transition: border-color .2s, background .2s, transform .2s; }
+    .modal-contact-link:hover { transform: translateY(-2px); border-color: rgba(118, 245, 210, .35); background: rgba(118, 245, 210, .06); }
+    .modal-contact-link span { color: #929dbb; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .modal-contact-link strong { color: #e0e6f5; font-size: 13px; font-weight: 600; }
+    .modal-contact-link b { color: var(--mint); font-size: 13px; font-weight: 500; }
     .profile-copy-line { display: block; min-height: 1.75em; }
     .modal-extra { display: flex; flex-wrap: wrap; gap: 7px; }
     .modal-extra > span { padding: 7px 9px; border: 1px solid rgba(195, 206, 255, .12); border-radius: 6px; background: rgba(255, 255, 255, .035); color: #c0c7dc; font-size: 9px; }
@@ -291,7 +298,7 @@
           <span class="strip-icon">✦</span><span class="strip-copy"><small>Terminal 02</small><strong>Pencapaian</strong></span><span class="strip-arrow">↗</span>
         </button>
         <button class="strip-card" data-open="contact">
-          <span class="strip-icon">⌁</span><span class="strip-copy"><small>Terminal 03</small><strong>Hubungi pemain</strong></span><span class="strip-arrow">↗</span>
+          <span class="strip-icon">⌁</span><span class="strip-copy"><small>Terminal 03</small><strong>Kontak</strong></span><span class="strip-arrow">↗</span>
         </button>
       </section>
     </main>
@@ -313,6 +320,14 @@
         </a>
         <a class="modal-achievement-link" href="assets/achievements/envoy-proxy-contributor-certificate.png" target="_blank" rel="noopener" aria-label="Buka sertifikat kontributor Envoy Proxy ukuran penuh">
           <img src="assets/achievements/envoy-proxy-contributor-certificate.png" alt="Sertifikat penghargaan kontributor Envoy Proxy untuk Zhafran Dzaky Adi Kusumo, kontribusi Security Research dan Reverse Engineering melalui pull request 42973, 25 Mei 2026.">
+        </a>
+      </div>
+      <div class="modal-contact-links" id="modal-contact-links" hidden>
+        <a class="modal-contact-link" href="https://www.instagram.com/zhafrand_ak/" target="_blank" rel="noopener noreferrer">
+          <span>Instagram</span><strong>zhafrand_ak</strong><b>↗</b>
+        </a>
+        <a class="modal-contact-link" href="https://github.com/kc0nk" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span><strong>kc0nk</strong><b>↗</b>
         </a>
       </div>
       <div class="modal-extra" id="modal-extra"></div>
@@ -379,10 +394,10 @@
           tags: []
         },
         contact: {
-          kicker: 'CONNECTION POINT · 003',
-          title: 'Terima kasih sudah mampir.',
-          copy: 'Senang bisa berbagi ruang kecil ini. Terminal kontak siap menjadi tempat untuk menambahkan email atau tautan sosial pilihan Zhafran.',
-          tags: ['Zhafran Dzaky Adi Kusumo', 'See you in the next level']
+          kicker: 'KONTAK · 003',
+          title: 'Kontak',
+          copy: '',
+          tags: []
         }
       };
 
@@ -865,6 +880,7 @@
         const extra = document.getElementById('modal-extra');
         modal.querySelector('.modal-card').classList.toggle('achievement-view', id === 'work');
         document.getElementById('modal-achievements').hidden = id !== 'work';
+        document.getElementById('modal-contact-links').hidden = id !== 'contact';
         extra.replaceChildren();
         if (id === 'profile') {
           const segments = [];
