@@ -99,11 +99,18 @@
       isolation: isolate;
     }
     .game-frame::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(58, 93, 146, .14), transparent 57%); content: ''; }
+    .game-frame.garden-mode { border-color: rgba(197, 242, 151, .3); background: linear-gradient(145deg, rgba(31, 61, 67, .82), rgba(19, 35, 42, .9)); }
+    .game-frame.garden-mode::before { background: radial-gradient(ellipse at 50% 50%, rgba(126, 214, 129, .16), transparent 58%); }
     .game-topline { position: absolute; z-index: 2; top: 17px; right: 18px; left: 18px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
     .world-label { display: flex; align-items: center; gap: 9px; color: #c2c8dd; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .world-label b { display: grid; width: 21px; height: 21px; place-items: center; border: 1px solid rgba(118, 245, 210, .24); border-radius: 6px; color: var(--mint); font-family: 'Space Grotesk', sans-serif; font-size: 9px; letter-spacing: 0; }
+    .garden-mode .world-label b { border-color: rgba(206, 242, 142, .35); color: #d5f69e; }
     .shard-counter { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(255, 200, 108, .17); border-radius: 7px; background: rgba(9, 14, 32, .7); color: #e8d8b9; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
     .shard-icon { width: 8px; height: 11px; background: var(--gold); clip-path: polygon(50% 0, 100% 38%, 67% 100%, 0 62%, 16% 20%); filter: drop-shadow(0 0 5px var(--gold)); }
+    .garden-mode .shard-icon { background: #a9ed75; clip-path: polygon(50% 0, 90% 15%, 80% 62%, 50% 100%, 18% 62%, 10% 15%); filter: drop-shadow(0 0 5px #a9ed75); }
+    .garden-mode .controls button { border-color: rgba(201, 239, 147, .27); color: #e2f6c9; }
+    .garden-mode .interact-button { border-color: rgba(201, 239, 147, .38); color: #d5f69e; }
+    .garden-mode #world { cursor: pointer; }
     #world { display: block; width: 100%; height: 470px; touch-action: none; }
     .game-hint { position: absolute; z-index: 2; bottom: 17px; left: 18px; display: flex; align-items: center; gap: 10px; color: #939bb8; font-size: 9px; pointer-events: none; }
     .keycap { display: inline-grid; width: 19px; height: 19px; place-items: center; border: 1px solid rgba(206, 214, 255, .21); border-radius: 5px; background: rgba(10, 15, 33, .7); color: #e1e5f6; font-family: 'Space Grotesk', sans-serif; font-size: 9px; }
@@ -115,8 +122,11 @@
     .controls .down { grid-column: 2; grid-row: 2; }
     .controls .right { grid-column: 3; grid-row: 2; }
     .interact-button { position: absolute; z-index: 3; right: 123px; bottom: 17px; min-height: 26px; padding: 0 9px; border: 1px solid rgba(118, 245, 210, .28); border-radius: 6px; background: rgba(13, 35, 39, .8); color: var(--mint); font-size: 9px; cursor: pointer; }
-    .interact-button span { margin-right: 4px; color: #effffb; }
-    .game-badge { position: absolute; z-index: 3; top: 50%; right: -28px; width: 58px; height: 58px; display: grid; place-items: center; transform: translateY(-50%); border: 1px solid rgba(118, 245, 210, .26); border-radius: 50%; background: rgba(12, 20, 42, .94); box-shadow: 0 0 35px rgba(118, 245, 210, .12); }
+    .interact-button > span:first-child { margin-right: 4px; color: #effffb; }
+    .game-badge { position: absolute; z-index: 3; top: 50%; right: -28px; width: 58px; height: 58px; display: grid; place-items: center; padding: 0; transform: translateY(-50%); border: 1px solid rgba(118, 245, 210, .26); border-radius: 50%; background: rgba(12, 20, 42, .94); box-shadow: 0 0 35px rgba(118, 245, 210, .12); cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .game-badge:hover { transform: translateY(-50%) scale(1.06); border-color: var(--mint); box-shadow: 0 0 42px rgba(118, 245, 210, .22); }
+    .game-badge:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .garden-mode + .game-badge { border-color: rgba(206, 242, 142, .42); }
     .game-badge span { color: var(--mint); font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; }
     .game-badge small { position: absolute; bottom: 7px; color: #8893ad; font-size: 6px; letter-spacing: .12em; }
     .below-game { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 4px 0; }
@@ -146,6 +156,18 @@
     .modal-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; color: var(--mint); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .modal-card h2 { max-width: 370px; margin-bottom: 11px; font-family: 'Space Grotesk', sans-serif; font-size: 29px; line-height: 1.12; letter-spacing: -.05em; }
     .modal-card p { margin-bottom: 20px; color: #aeb5cc; font-size: 12px; line-height: 1.75; white-space: pre-line; }
+    .modal-card p:empty { display: none; }
+    .modal-achievements { display: grid; gap: 12px; margin: 14px 0 2px; }
+    .modal-achievements[hidden] { display: none; }
+    .modal-achievement-link { display: block; overflow: hidden; border: 1px solid rgba(195, 206, 255, .18); border-radius: 9px; background: #f7f9fc; opacity: 0; transform: translateY(12px) scale(.985); transition: opacity .36s ease, transform .36s cubic-bezier(.2,.75,.25,1), box-shadow .25s; }
+    .modal-backdrop.open .modal-achievement-link { opacity: 1; transform: translateY(0) scale(1); }
+    .modal-backdrop.open .modal-achievement-link:nth-child(2) { transition-delay: .12s; }
+    @keyframes certificate-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    .modal-backdrop.open .modal-achievement-link { animation: certificate-float 4.4s ease-in-out .4s infinite; }
+    .modal-backdrop.open .modal-achievement-link:nth-child(2) { animation-delay: .65s; }
+    .modal-achievement-link:hover { box-shadow: 0 10px 24px rgba(3, 8, 20, .3); }
+    .modal-achievement-link img { display: block; width: 100%; max-height: 40vh; object-fit: contain; }
+    @media (prefers-reduced-motion: reduce) { .modal-achievement-link { opacity: 1; transform: none; translate: none; transition: none; animation: none; } }
     .profile-copy-line { display: block; min-height: 1.75em; }
     .modal-extra { display: flex; flex-wrap: wrap; gap: 7px; }
     .modal-extra > span { padding: 7px 9px; border: 1px solid rgba(195, 206, 255, .12); border-radius: 6px; background: rgba(255, 255, 255, .035); color: #c0c7dc; font-size: 9px; }
@@ -187,8 +209,10 @@
       .world-label { gap: 6px; font-size: 8px; }
       .game-hint { bottom: 12px; left: 12px; gap: 6px; max-width: 170px; font-size: 8px; }
       .game-hint .keycap:nth-of-type(n+3) { display: none; }
+      .game-hint > span:nth-of-type(6), .game-hint #e-hint { display: none; }
+      .garden-mode .game-hint #e-hint { display: inline; }
       .controls { right: 9px; bottom: 9px; transform: scale(.82); transform-origin: bottom right; }
-      .interact-button { right: 92px; bottom: 12px; }
+      .interact-button { right: 100px; bottom: 12px; }
       .game-badge { top: 50px; right: 11px; bottom: auto; width: 36px; height: 36px; transform: none; }
       .game-badge span { font-size: 13px; }
       .game-badge small { bottom: 3px; font-size: 5px; }
@@ -234,14 +258,14 @@
         </div>
 
         <div class="game-wrap" id="game-section">
-          <div class="game-frame">
+          <div class="game-frame" id="game-frame">
             <div class="game-topline">
-              <div class="world-label"><b>01</b> HOME ISLAND</div>
-              <div class="shard-counter"><i class="shard-icon"></i><span>SHARDS</span><span id="shard-count">0 dari 3</span></div>
+              <div class="world-label"><b id="world-number">01</b><span id="world-title">HOME ISLAND</span></div>
+              <div class="shard-counter"><i class="shard-icon" id="counter-icon"></i><span id="counter-label">SHARDS</span><span id="shard-count">0 dari 3</span></div>
             </div>
             <canvas id="world" aria-label="Pulau mini interaktif. Gunakan tombol arah atau WASD untuk menggerakkan karakter, lalu tekan E di dekat terminal."></canvas>
-            <div class="game-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>gerak</span><span style="color:#444e6d">·</span><span class="keycap">E</span><span>buka</span></div>
-            <button class="interact-button" id="interact-button"><span>E</span> Interaksi</button>
+            <div class="game-hint"><span class="keycap movement-key">W</span><span class="keycap movement-key">A</span><span class="keycap movement-key">S</span><span class="keycap movement-key">D</span><span class="movement-label">gerak</span><span class="hint-separator" style="color:#444e6d">·</span><span class="keycap interaction-key">E</span><span id="e-hint">buka</span></div>
+            <button class="interact-button" id="interact-button"><span>E</span> <span id="interact-label">Interaksi</span></button>
             <div class="controls" aria-label="Kontrol gerakan">
               <button class="up" data-direction="up" aria-label="Atas">↑</button>
               <button class="left" data-direction="left" aria-label="Kiri">←</button>
@@ -249,9 +273,11 @@
               <button class="right" data-direction="right" aria-label="Kanan">→</button>
             </div>
           </div>
-          <div class="game-badge" aria-hidden="true"><span>✦</span><small>EXPLORE</small></div>
+          <button class="game-badge" id="mode-toggle" type="button" aria-label="Masuk ke game kebun">
+            <span id="mode-icon">✦</span><small id="mode-badge">EXPLORE</small>
+          </button>
           <div class="below-game">
-            <div class="objective"><span class="objective-mark">⌖</span><span><strong>Misi:</strong> temukan tiga shard bercahaya</span></div>
+            <div class="objective"><span class="objective-mark" id="objective-mark">⌖</span><span><strong>Misi:</strong> <span id="objective-text">temukan tiga shard bercahaya</span></span></div>
           </div>
         </div>
       </section>
@@ -261,7 +287,7 @@
           <span class="strip-icon">◈</span><span class="strip-copy"><small>Terminal 01</small><strong>Profil pemain</strong></span><span class="strip-arrow">↗</span>
         </button>
         <button class="strip-card" data-open="work">
-          <span class="strip-icon">✦</span><span class="strip-copy"><small>Terminal 02</small><strong>Ruang karya</strong></span><span class="strip-arrow">↗</span>
+          <span class="strip-icon">✦</span><span class="strip-copy"><small>Terminal 02</small><strong>Pencapaian</strong></span><span class="strip-arrow">↗</span>
         </button>
         <button class="strip-card" data-open="contact">
           <span class="strip-icon">⌁</span><span class="strip-copy"><small>Terminal 03</small><strong>Hubungi pemain</strong></span><span class="strip-arrow">↗</span>
@@ -280,6 +306,14 @@
       <div class="modal-kicker" id="modal-kicker">Terminal terakses</div>
       <h2 id="modal-title"></h2>
       <p id="modal-copy"></p>
+      <div class="modal-achievements" id="modal-achievements" hidden>
+        <a class="modal-achievement-link" href="assets/achievements/bazel-contributor-certificate.png" target="_blank" rel="noopener" aria-label="Buka sertifikat kontributor Bazel ukuran penuh">
+          <img src="assets/achievements/bazel-contributor-certificate.png" alt="Sertifikat penghargaan kontributor Bazel untuk Zhafran Dzaky Adi Kusumo, kontribusi Security Research dan Reverse Engineering melalui pull request 28471, 25 Mei 2026.">
+        </a>
+        <a class="modal-achievement-link" href="assets/achievements/envoy-proxy-contributor-certificate.png" target="_blank" rel="noopener" aria-label="Buka sertifikat kontributor Envoy Proxy ukuran penuh">
+          <img src="assets/achievements/envoy-proxy-contributor-certificate.png" alt="Sertifikat penghargaan kontributor Envoy Proxy untuk Zhafran Dzaky Adi Kusumo, kontribusi Security Research dan Reverse Engineering melalui pull request 42973, 25 Mei 2026.">
+        </a>
+      </div>
       <div class="modal-extra" id="modal-extra"></div>
     </section>
   </div>
@@ -299,7 +333,15 @@
       let width = 0, height = 0, unit = 1, dpr = 1, lastTime = 0, elapsed = 0;
       let toastTimer = 0;
       let effects = [], trailTimer = 0;
+      let gameMode = 'island';
+      let harvestCount = 0;
+      let seedsRemaining = 3;
       const player = { x: 49, y: 54, bob: 0, facing: 1 };
+      const gardenPlots = [
+        { x: 34, y: 50, plantedAt: null, harvested: false },
+        { x: 50, y: 39, plantedAt: null, harvested: false },
+        { x: 66, y: 50, plantedAt: null, harvested: false }
+      ];
       const defaultProfile = {
         name: 'Zhafran Dzaky Adi Kusumo',
         bio: 'Alamat: Jawa Timur, Situbondo\nKeahlian:'
@@ -307,8 +349,8 @@
       const profile = { ...defaultProfile };
       const profileSkills = [
         ['Crypto', '◇'],
-        ['Reverse engineering', '⌕'],
-        ['Foren', '◉'],
+        ['Reverse Engineering', '⌕'],
+        ['Forensic', '◉'],
         ['OSINT', '◎'],
         ['Misc', '✦'],
         ['Pwn', '⚡'],
@@ -319,7 +361,7 @@
 
       const nodes = [
         { id: 'profile', x: 29, y: 42, label: 'PROFIL', icon: '◈', color: '#76f5d2' },
-        { id: 'work', x: 71, y: 37, label: 'KARYA', icon: '✦', color: '#ffc86c' },
+        { id: 'work', x: 71, y: 37, label: 'PENCAPAIAN', icon: '✦', color: '#ffc86c' },
         { id: 'contact', x: 53, y: 73, label: 'KONTAK', icon: '⌁', color: '#70a8ff' }
       ];
       const nodeContent = {
@@ -330,10 +372,10 @@
           tags: ['Player profile', 'Level 01', 'Indonesia']
         },
         work: {
-          kicker: 'CREATIVE ARCHIVE · 002',
-          title: 'Mini Island Portfolio',
-          copy: 'Pulau ini adalah karya interaktif yang bisa dimainkan langsung. Bergerak dengan tombol WASD atau kontrol arah, kumpulkan shard, lalu dekati terminal dan tekan E untuk membuka isinya.',
-          tags: ['Mini game', 'Interactive web', 'Explore to play']
+          kicker: 'ACHIEVEMENT LOG · 002',
+          title: 'Pencapaian',
+          copy: '',
+          tags: []
         },
         contact: {
           kicker: 'CONNECTION POINT · 003',
@@ -391,6 +433,24 @@
         poly([back, a, b, c], top, 'rgba(255,255,255,.09)', .7);
       }
       function drawBackground(now) {
+        if (gameMode === 'garden') {
+          const sky = ctx.createLinearGradient(0, 0, 0, height);
+          sky.addColorStop(0, '#62cbe8'); sky.addColorStop(.62, '#a8e7e3'); sky.addColorStop(1, '#d7efb5');
+          ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = 'rgba(255,239,164,.9)'; ctx.shadowColor = 'rgba(255,236,156,.8)'; ctx.shadowBlur = 22;
+          ctx.beginPath(); ctx.arc(width*.82, height*.18, Math.max(13,unit*5), 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+          const drift = (now * .008) % (width + 120);
+          [[.18,.18,1],[.55,.12,.72],[.9,.29,.85]].forEach(([x,y,scale], i) => {
+            const cx = (width*x + drift*(i%2 ? -0.38 : .32) + width + 90) % (width + 110) - 55;
+            const cy = height*y;
+            ctx.fillStyle = 'rgba(239,252,255,.7)';
+            ctx.beginPath(); ctx.ellipse(cx,cy,18*scale,7*scale,0,0,Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx-8*scale,cy-4*scale,7*scale,0,Math.PI*2); ctx.arc(cx+2*scale,cy-7*scale,9*scale,0,Math.PI*2); ctx.arc(cx+12*scale,cy-3*scale,6*scale,0,Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = 'rgba(72,151,121,.24)';
+          ctx.beginPath(); ctx.ellipse(width*.12,height*.58,width*.31,height*.12,0,Math.PI,Math.PI*2); ctx.ellipse(width*.77,height*.58,width*.42,height*.16,0,Math.PI,Math.PI*2); ctx.fill();
+          return;
+        }
         const g = ctx.createLinearGradient(0, 0, width, height);
         g.addColorStop(0, '#121a3b'); g.addColorStop(.5, '#0d1531'); g.addColorStop(1, '#0a1026');
         ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
@@ -408,51 +468,134 @@
         ctx.restore();
       }
       function drawIsland() {
+        const garden = gameMode === 'garden';
         const bottom = island.map(([x, y]) => { const p = project(x, y); return { x: p.x, y: p.y + unit * 5.1 }; });
         // Floating stone layers
         ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.38)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 15;
-        poly(bottom, '#111a3a', 'rgba(105,143,204,.32)', 1.5); ctx.restore();
+        poly(bottom, garden ? '#493d32' : '#111a3a', garden ? 'rgba(67,54,42,.48)' : 'rgba(105,143,204,.32)', 1.5); ctx.restore();
         for (let i = 0; i < island.length; i++) {
           const a = island[i], b = island[(i + 1) % island.length];
           const pa = project(a[0], a[1]), pb = project(b[0], b[1]);
           const ba = { x: pa.x, y: pa.y + unit * 5.1 }, bb = { x: pb.x, y: pb.y + unit * 5.1 };
-          const edgeFill = (pa.y + pb.y) / 2 > height * .52 ? '#152649' : '#101a38';
-          poly([pa, pb, bb, ba], edgeFill, 'rgba(110,150,211,.18)', .8);
+          const edgeFill = garden
+            ? ((pa.y + pb.y) / 2 > height * .52 ? '#77543b' : '#674832')
+            : ((pa.y + pb.y) / 2 > height * .52 ? '#152649' : '#101a38');
+          poly([pa, pb, bb, ba], edgeFill, garden ? 'rgba(255,224,159,.13)' : 'rgba(110,150,211,.18)', .8);
         }
         const floor = ctx.createLinearGradient(0, height * .32, width, height * .78);
-        floor.addColorStop(0, '#24475a'); floor.addColorStop(.48, '#1d3d51'); floor.addColorStop(1, '#163348');
+        if (garden) {
+          floor.addColorStop(0, '#8cd680'); floor.addColorStop(.48, '#70c771'); floor.addColorStop(1, '#54ae67');
+        } else {
+          floor.addColorStop(0, '#24475a'); floor.addColorStop(.48, '#1d3d51'); floor.addColorStop(1, '#163348');
+        }
         pathWorld(island); ctx.fillStyle = floor; ctx.fill();
         ctx.save(); pathWorld(island); ctx.clip();
         // checkerlike etched lines on the surface
-        ctx.strokeStyle = 'rgba(134,207,205,.06)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = garden ? 'rgba(35,104,59,.12)' : 'rgba(134,207,205,.06)'; ctx.lineWidth = 1;
         for (let k = 9; k < 100; k += 8) {
           let p1 = project(k, 5), p2 = project(k, 95), p3 = project(5, k), p4 = project(95, k);
           ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
         }
         const patch = ctx.createRadialGradient(width * .5, height * .53, 10, width * .5, height * .53, width * .35);
-        patch.addColorStop(0, 'rgba(95,174,144,.12)'); patch.addColorStop(1, 'rgba(13,31,48,0)');
+        patch.addColorStop(0, garden ? 'rgba(244,255,183,.12)' : 'rgba(95,174,144,.12)');
+        patch.addColorStop(1, garden ? 'rgba(13,31,48,0)' : 'rgba(13,31,48,0)');
         ctx.fillStyle = patch; ctx.fillRect(0, 0, width, height);
         ctx.restore();
-        pathWorld(island); ctx.strokeStyle = 'rgba(122,241,216,.48)'; ctx.lineWidth = 1.3; ctx.shadowColor = 'rgba(118,245,210,.45)'; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+        pathWorld(island);
+        ctx.strokeStyle = garden ? 'rgba(231,255,187,.42)' : 'rgba(122,241,216,.48)';
+        ctx.lineWidth = 1.3; ctx.shadowColor = garden ? 'rgba(190,244,147,.35)' : 'rgba(118,245,210,.45)'; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
         // small glowing seam crystals around the rim
-        [[9,48],[17,27],[31,16],[72,15],[89,31],[90,68],[69,85],[35,84]].forEach(([x,y],i) => {
+        if (!garden) [[9,48],[17,27],[31,16],[72,15],[89,31],[90,68],[69,85],[35,84]].forEach(([x,y],i) => {
           const p = project(x,y); ctx.fillStyle = i % 2 ? 'rgba(118,245,210,.55)' : 'rgba(112,168,255,.58)';
           ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(p.x,p.y,1.4,0,Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
         });
       }
       function drawPath() {
+        if (gameMode === 'garden') {
+          const route = [[50,90],[50,72],[44,62],[50,53],[50,25]];
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); route.forEach(([x,y],i) => { const p=project(x,y); i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y); });
+          ctx.strokeStyle = 'rgba(130,87,50,.62)'; ctx.lineWidth = Math.max(5,unit*2.4); ctx.stroke();
+          ctx.beginPath(); route.forEach(([x,y],i) => { const p=project(x,y); i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y); });
+          ctx.strokeStyle = 'rgba(229,190,125,.82)'; ctx.lineWidth = Math.max(3,unit*1.55); ctx.stroke();
+          ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+          return;
+        }
         const pts = [[50,50],[39,43],[29,42],[44,46],[56,44],[71,37],[57,53],[53,73]];
         ctx.beginPath(); pts.forEach(([x,y],i) => { const p = project(x,y); i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y); });
         ctx.setLineDash([2.5, 5]); ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(165,220,203,.35)'; ctx.stroke(); ctx.setLineDash([]);
       }
+      function drawGardenFence() {
+        const points = [[16,50],[20,32],[34,18],[50,12],[66,18],[80,32],[84,50],[80,68],[66,82],[50,88],[34,82],[20,68]];
+        ctx.save(); ctx.lineCap = 'round';
+        [unit*.55, unit*1.35].forEach((offset,i) => {
+          ctx.beginPath(); points.forEach(([x,y],index) => { const p=project(x,y); index ? ctx.lineTo(p.x,p.y-offset) : ctx.moveTo(p.x,p.y-offset); }); ctx.closePath();
+          ctx.strokeStyle = i ? 'rgba(112,65,42,.88)' : 'rgba(171,116,66,.92)'; ctx.lineWidth = Math.max(1.4,unit*.35); ctx.stroke();
+        });
+        points.forEach(([x,y]) => {
+          const p = project(x,y); const h = Math.max(5,unit*1.6);
+          ctx.fillStyle = '#98633e'; ctx.fillRect(p.x-1.6,p.y-h,3.2,h);
+          ctx.fillStyle = '#d9a46a'; ctx.fillRect(p.x-2.2,p.y-h,4.4,Math.max(2,unit*.32));
+        });
+        ctx.restore();
+      }
+      function drawGardenHouse() {
+        const p = project(50,19); const s = unit * (width < 500 ? 4.1 : 3.1);
+        ctx.fillStyle = 'rgba(56,67,40,.2)'; ctx.beginPath(); ctx.ellipse(p.x,p.y+2,s*1.55,s*.42,0,0,Math.PI*2); ctx.fill();
+        drawBox(p.x,p.y-s*.45,s*1.9,s*1.2,s*.95,'#f3c27e','#c5844e','#a96842');
+        poly([{x:p.x-s*1.08,y:p.y-s*1.34},{x:p.x,y:p.y-s*1.92},{x:p.x+s*1.08,y:p.y-s*1.34},{x:p.x+s*.18,y:p.y-s*1.62}], '#d95e50', '#a4433b', .8);
+        poly([{x:p.x-s*1.08,y:p.y-s*1.34},{x:p.x-s*.18,y:p.y-s*1.04},{x:p.x,y:p.y-s*1.48},{x:p.x,y:p.y-s*1.92}], '#b94a45', null);
+        ctx.fillStyle = '#714737'; roundedRect(p.x-s*.18,p.y-s*.78,s*.38,s*.56,2,'#714737','#56392f');
+        ctx.fillStyle = '#aee4d0'; roundedRect(p.x-s*.74,p.y-s*.84,s*.32,s*.28,2,'#aee4d0','#956044');
+        ctx.fillStyle = '#31494a'; ctx.font = `700 ${Math.max(6,unit*1.35)}px 'DM Sans',sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('GARDEN',p.x,p.y-s*2.18);
+      }
+      function drawGardenPlot(plot, now) {
+        const halfX = 5.6, halfY = 3.6;
+        const corners = [[plot.x-halfX,plot.y-halfY],[plot.x+halfX,plot.y-halfY],[plot.x+halfX,plot.y+halfY],[plot.x-halfX,plot.y+halfY]].map(([x,y])=>project(x,y));
+        const lower = corners.map(p=>({x:p.x,y:p.y+Math.max(2,unit*.72)}));
+        poly([corners[2],corners[3],lower[3],lower[2]],'#795034','#61402e',.6);
+        poly([corners[1],corners[2],lower[2],lower[1]],'#8d5e39','#61402e',.6);
+        poly(corners,'#704b35','#a97647',1);
+        const soil = corners.map((p,i)=>({x:p.x+(i===0||i===3?2:-2),y:p.y+(i<2?2:-2)}));
+        poly(soil,'#573d34','rgba(45,33,29,.55)',.6);
+        const age = plot.plantedAt === null ? -1 : elapsed - plot.plantedAt;
+        if (plot.harvested) {
+          const p=project(plot.x,plot.y); ctx.fillStyle='rgba(211,177,112,.7)';
+          ctx.fillRect(p.x-3,p.y-2,6,2); ctx.fillRect(p.x+5,p.y-5,2,4); return;
+        }
+        if (plot.plantedAt === null) {
+          [-2,0,2].forEach(dx=>{ const p=project(plot.x+dx,plot.y); ctx.fillStyle='#b58a54'; ctx.beginPath(); ctx.ellipse(p.x,p.y,Math.max(1,unit*.34),Math.max(1,unit*.17),0,0,Math.PI*2); ctx.fill(); });
+          return;
+        }
+        const ready = age >= 3600;
+        const stage = ready ? 3 : Math.min(2, 1 + Math.floor(Math.max(0,age)/1500));
+        const s = unit * (width < 500 ? 4.8 : 3.4);
+        [-2.2,0,2.2].forEach((dx,i)=>{
+          const p=project(plot.x+dx,plot.y+(i===1?-.3:.3));
+          const stemH=s*(.45+stage*.22);
+          ctx.strokeStyle='#438b4c'; ctx.lineWidth=Math.max(1.5,s*.12); ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x,p.y-stemH); ctx.stroke();
+          ctx.fillStyle=stage===1?'#79ce69':'#58ba62';
+          ctx.beginPath(); ctx.ellipse(p.x-s*.22,p.y-stemH*.62,s*.28,s*.12,-.45,0,Math.PI*2); ctx.ellipse(p.x+s*.22,p.y-stemH*.72,s*.28,s*.12,.45,0,Math.PI*2); ctx.fill();
+          if (ready) {
+            const colors=['#f4a947','#e86b58','#f4bd4f']; ctx.fillStyle=colors[i]; ctx.shadowColor=colors[i]; ctx.shadowBlur=5;
+            ctx.beginPath(); ctx.arc(p.x,p.y-stemH-s*.12,s*.2,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+          }
+        });
+        if (ready) {
+          const p=project(plot.x,plot.y); ctx.fillStyle='rgba(255,242,160,.82)'; ctx.font=`700 ${Math.max(6,unit*1.25)}px 'DM Sans',sans-serif`; ctx.textAlign='center'; ctx.fillText('PANEN',p.x,p.y-unit*2.7);
+        }
+      }
       function drawTree(x, y, scale) {
         const p = project(x, y); const s = unit * scale * 3.7;
         ctx.fillStyle = 'rgba(4,10,23,.32)'; ctx.beginPath(); ctx.ellipse(p.x, p.y + s * .2, s * .9, s * .36, -.3, 0, Math.PI * 2); ctx.fill();
-        drawBox(p.x, p.y - s * .28, s * .42, s * .48, s * .7, '#a78c6e', '#705b53', '#554b4f');
-        drawBox(p.x, p.y - s * 1.1, s * 1.15, s * .88, s * .72, '#4bbd91', '#2c806d', '#23665f');
-        drawBox(p.x - s * .08, p.y - s * 1.82, s * .78, s * .68, s * .72, '#76dfb1', '#359b7d', '#287967');
-        ctx.fillStyle = 'rgba(178,255,220,.75)'; ctx.fillRect(p.x - s*.16, p.y - s*2.15, Math.max(2,s*.1), Math.max(2,s*.1));
+        const trunk = gameMode === 'garden' ? ['#b37b48','#805130','#704331'] : ['#a78c6e','#705b53','#554b4f'];
+        const low = gameMode === 'garden' ? ['#54bd60','#2f924b','#267441'] : ['#4bbd91','#2c806d','#23665f'];
+        const high = gameMode === 'garden' ? ['#7bd568','#43a84f','#328244'] : ['#76dfb1','#359b7d','#287967'];
+        drawBox(p.x, p.y - s * .28, s * .42, s * .48, s * .7, ...trunk);
+        drawBox(p.x, p.y - s * 1.1, s * 1.15, s * .88, s * .72, ...low);
+        drawBox(p.x - s * .08, p.y - s * 1.82, s * .78, s * .68, s * .72, ...high);
+        ctx.fillStyle = gameMode === 'garden' ? 'rgba(209,255,160,.8)' : 'rgba(178,255,220,.75)'; ctx.fillRect(p.x - s*.16, p.y - s*2.15, Math.max(2,s*.1), Math.max(2,s*.1));
       }
       function drawRock(x, y, i) {
         const p = project(x,y), s = unit * (1.45 + (i % 3) * .25);
@@ -485,7 +628,43 @@
         ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(-s*.06,-s*.12,Math.max(1,s*.05),0,Math.PI*2); ctx.fill(); ctx.restore();
         ctx.fillStyle = 'rgba(255,200,108,.45)'; ctx.beginPath(); ctx.ellipse(p.x,p.y,unit*.5,unit*.2,0,0,Math.PI*2); ctx.fill();
       }
+      function drawCutePlayer(now) {
+        const p = project(player.x, player.y);
+        const s = unit * (width < 500 ? 10.5 : 7.5);
+        const moving = keys.size || touchKeys.size;
+        const bob = moving ? Math.sin(elapsed*.014)*1.4 : Math.sin(elapsed*.0022)*.8;
+        const ground = p.y + bob;
+        ctx.fillStyle='rgba(57,72,45,.25)'; ctx.beginPath(); ctx.ellipse(p.x,p.y+3,s*.8,s*.29,0,0,Math.PI*2); ctx.fill();
+        const block=(x,y,w,h,d,front,side,top)=>{
+          const skew=d*.28;
+          poly([{x,y},{x:x+d,y:y-skew},{x:x+w+d,y:y-skew},{x:x+w,y}],top,'rgba(255,255,255,.28)',.7);
+          poly([{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}],front,'rgba(62,67,67,.28)',.7);
+          poly([{x:x+w,y},{x:x+w+d,y:y-skew},{x:x+w+d,y:y+h-skew},{x:x+w,y:y+h}],side,'rgba(62,67,67,.3)',.7);
+        };
+        block(p.x-s*.24,ground-s*.53,s*.22,s*.44,s*.11,'#8175d8','#5c51aa','#aca0f0');
+        block(p.x+s*.04,ground-s*.53,s*.22,s*.44,s*.11,'#9185e5','#665ab7','#beb2fa');
+        block(p.x-s*.28,ground-s*.12,s*.29,s*.14,s*.1,'#fff1da','#d1bfa6','#fff9eb');
+        block(p.x+s*.02,ground-s*.12,s*.29,s*.14,s*.1,'#fff1da','#d1bfa6','#fff9eb');
+        block(p.x-s*.36,ground-s*1.21,s*.72,s*.7,s*.14,'#78d9c6','#419e97','#b2f4d9');
+        block(p.x-s*.57,ground-s*1.15,s*.22,s*.56,s*.1,'#ffd2aa','#cb946c','#ffe7c9');
+        block(p.x+s*.35,ground-s*1.15,s*.22,s*.56,s*.1,'#ffd2aa','#cb946c','#ffe7c9');
+        roundedRect(p.x-s*.34,ground-s*1.98,s*.68,s*.67,s*.09,'#ffd5ae','#c68c68');
+        roundedRect(p.x-s*.37,ground-s*2.08,s*.74,s*.23,s*.08,'#75518f','#4f3d6e');
+        roundedRect(p.x-s*.37,ground-s*1.94,s*.16,s*.25,s*.06,'#75518f','#4f3d6e');
+        roundedRect(p.x+s*.21,ground-s*1.93,s*.16,s*.23,s*.06,'#75518f','#4f3d6e');
+        ctx.fillStyle='#423c56';
+        ctx.beginPath(); ctx.arc(p.x-s*.13,ground-s*1.69,Math.max(1.7,s*.045),0,Math.PI*2); ctx.arc(p.x+s*.12,ground-s*1.69,Math.max(1.7,s*.045),0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='rgba(248,139,151,.75)';
+        ctx.beginPath(); ctx.arc(p.x-s*.23,ground-s*1.57,s*.065,0,Math.PI*2); ctx.arc(p.x+s*.23,ground-s*1.57,s*.065,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle='#a9635b'; ctx.lineWidth=Math.max(.9,s*.035); ctx.beginPath(); ctx.arc(p.x,ground-s*1.56,s*.08,.15,Math.PI-.15); ctx.stroke();
+        const flowerX=p.x-s*.28, flowerY=ground-s*2.03;
+        ctx.fillStyle='#ff9dc4';
+        [[0,-1],[-1,0],[1,0],[0,1]].forEach(([dx,dy])=>{ctx.beginPath();ctx.arc(flowerX+dx*s*.065,flowerY+dy*s*.065,s*.055,0,Math.PI*2);ctx.fill();});
+        ctx.fillStyle='#ffe483'; ctx.beginPath(); ctx.arc(flowerX,flowerY,s*.04,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle='rgba(255,255,224,.68)'; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(p.x,p.y+unit*.1,s*.92,s*.38,0,0,Math.PI*2); ctx.stroke();
+      }
       function drawPlayer(now) {
+        if (gameMode === 'garden') { drawCutePlayer(now); return; }
         const p = project(player.x, player.y); const s = unit * (width < 500 ? 7 : 5.4);
         const moving = keys.size || touchKeys.size;
         const bob = moving ? Math.sin(now * .014) * 1.9 : Math.sin(now * .0022) * 1.1;
@@ -536,19 +715,26 @@
         if (dx || dy) {
           const n = Math.hypot(dx,dy); dx /= n; dy /= n;
           const nx = player.x + dx * dt * 19, ny = player.y + dy * dt * 19;
+          const startX = player.x, startY = player.y;
           if (pointInPolygon(nx, player.y, island)) player.x = nx;
           if (pointInPolygon(player.x, ny, island)) player.y = ny;
-          if (dx) player.facing = dx > 0 ? 1 : -1;
-          trailTimer += dt;
-          if (trailTimer > .1) {
-            const p = project(player.x, player.y);
-            effects.push({ x:p.x, y:p.y-2, vx:(Math.random()-.5)*13, vy:-8-Math.random()*13, life:.32, max:.32, size:1.5, color:'#76f5d2' });
+          const moved = player.x !== startX || player.y !== startY;
+          if (moved && dx) player.facing = dx > 0 ? 1 : -1;
+          if (moved) {
+            trailTimer += dt;
+            if (trailTimer > .1) {
+              const p = project(player.x, player.y);
+              const trailColor = gameMode === 'garden' ? '#a9ed75' : '#76f5d2';
+              effects.push({ x:p.x, y:p.y-2, vx:(Math.random()-.5)*13, vy:-8-Math.random()*13, life:.32, max:.32, size:1.5, color:trailColor });
+              trailTimer = 0;
+            }
+          } else {
             trailTimer = 0;
           }
         } else {
           trailTimer = 0;
         }
-        shards.forEach(shard => {
+        if (gameMode === 'island') shards.forEach(shard => {
           if (!shard.got && worldDistance(player, shard) < 5.3) {
             const shardPos = project(shard.x, shard.y);
             spawnBurst(shardPos.x, shardPos.y-unit, '#ffc86c', 20);
@@ -583,11 +769,19 @@
         const dt = Math.min(.04, Math.max(0, (now - (lastTime || now)) / 1000)); lastTime = now; elapsed = now;
         update(dt);
         drawBackground(now); drawIsland(); drawPath();
+        if (gameMode === 'garden') drawGardenFence();
+        if (gameMode === 'garden') gardenPlots.forEach(plot => drawGardenPlot(plot, now));
         const items = [
           ...trees.map(t => ({ type: 'tree', x: t[0], y: t[1], data: t })),
           ...rocks.map((r,i) => ({ type: 'rock', x: r[0], y: r[1], data: [r[0],r[1],i] })),
-          ...shards.filter(s => !s.got).map(s => ({ type:'shard',x:s.x,y:s.y,data:s })),
-          ...nodes.map(n => ({ type:'terminal',x:n.x,y:n.y,data:n })),
+          ...(gameMode === 'garden'
+            ? [
+                { type:'garden-house',x:50,y:19,data:null }
+              ]
+            : [
+                ...shards.filter(s => !s.got).map(s => ({ type:'shard',x:s.x,y:s.y,data:s })),
+                ...nodes.map(n => ({ type:'terminal',x:n.x,y:n.y,data:n }))
+              ]),
           { type:'player',x:player.x,y:player.y,data:null }
         ].sort((a,b) => a.x+a.y - b.x-b.y);
         items.forEach(item => {
@@ -595,6 +789,7 @@
           else if (item.type === 'rock') drawRock(...item.data);
           else if (item.type === 'shard') drawShard(item.data, now);
           else if (item.type === 'terminal') drawTerminal(item.data, now);
+          else if (item.type === 'garden-house') drawGardenHouse();
           else drawPlayer(now);
         });
         drawEffects();
@@ -667,6 +862,7 @@
         const title = document.getElementById('modal-title');
         const copy = document.getElementById('modal-copy');
         const extra = document.getElementById('modal-extra');
+        document.getElementById('modal-achievements').hidden = id !== 'work';
         extra.replaceChildren();
         if (id === 'profile') {
           const segments = [];
@@ -789,9 +985,73 @@
         return nodes.map(node => ({ node, distance: worldDistance(player, node) })).sort((a,b) => a.distance-b.distance)[0];
       }
       function interact() {
+        if (gameMode === 'garden') {
+          gardenInteract();
+          return;
+        }
         const nearest = nearestNode();
         if (nearest && nearest.distance < 17) openPanel(nearest.node.id);
         else showToast('Dekati terminal bercahaya untuk berinteraksi.');
+      }
+      function gardenInteract(targetPlot = null) {
+        const nearby = gardenPlots.map(plot => ({ plot, distance: worldDistance(player, plot) })).sort((a,b)=>a.distance-b.distance);
+        const nearest = targetPlot
+          ? { plot: targetPlot, distance: worldDistance(player, targetPlot) }
+        : nearby.find(item => item.distance <= 48 && !item.plot.harvested && item.plot.plantedAt !== null && elapsed - item.plot.plantedAt >= 3600)
+            || nearby.find(item => item.distance <= 48 && !item.plot.harvested && item.plot.plantedAt === null)
+            || nearby.find(item => item.distance <= 48 && !item.plot.harvested)
+            || nearby[0];
+        if (!nearest || (!targetPlot && nearest.distance > 48)) {
+          showToast('Klik petak kebun untuk menanam atau memanen.');
+          return;
+        }
+        const plot = nearest.plot;
+        if (plot.harvested) {
+          showToast('Petak ini sudah dipanen. Coba petak lain.');
+          return;
+        }
+        if (plot.plantedAt === null) {
+          if (seedsRemaining < 1) {
+            showToast('Semua benih sudah ditanam. Tunggu tanaman tumbuh.');
+            return;
+          }
+          plot.plantedAt = elapsed;
+          seedsRemaining--;
+          showToast(`Bibit ditanam. Sisa benih ${seedsRemaining}.`);
+          return;
+        }
+        if (elapsed - plot.plantedAt < 3600) {
+          showToast('Tanaman masih tumbuh. Tunggu sebentar.');
+          return;
+        }
+        plot.harvested = true;
+        harvestCount++;
+        document.getElementById('shard-count').textContent = `${harvestCount} dari 3`;
+        const p = project(plot.x,plot.y);
+        spawnBurst(p.x,p.y-unit,'#a9ed75',22);
+        showToast(harvestCount >= 3 ? 'Kebun selesai dipanen! ✦' : 'Panen berhasil! ✦');
+      }
+      function toggleGameMode() {
+        gameMode = gameMode === 'island' ? 'garden' : 'island';
+        const garden = gameMode === 'garden';
+        document.getElementById('game-frame').classList.toggle('garden-mode', garden);
+        document.getElementById('world-number').textContent = garden ? '02' : '01';
+        document.getElementById('world-title').textContent = garden ? 'GARDEN WORLD' : 'HOME ISLAND';
+        document.getElementById('counter-label').textContent = garden ? 'PANEN' : 'SHARDS';
+        document.getElementById('shard-count').textContent = garden ? `${harvestCount} dari 3` : `${shards.filter(shard=>shard.got).length} dari 3`;
+        document.getElementById('objective-mark').textContent = garden ? '✿' : '⌖';
+        document.getElementById('objective-text').textContent = garden ? 'tanam bibit, tunggu tumbuh, lalu panen' : 'temukan tiga shard bercahaya';
+        document.getElementById('e-hint').textContent = garden ? 'tanam' : 'buka';
+        document.getElementById('interact-label').textContent = garden ? 'Tanam / panen' : 'Interaksi';
+        document.getElementById('mode-icon').textContent = garden ? '↩' : '✦';
+        document.getElementById('mode-badge').textContent = garden ? 'BACK' : 'EXPLORE';
+        document.getElementById('mode-toggle').setAttribute('aria-label', garden ? 'Kembali ke pulau' : 'Masuk ke game kebun');
+        canvas.setAttribute('aria-label', garden
+          ? 'Taman mini interaktif. Klik petak untuk menanam bibit atau memanen tanaman.'
+          : 'Pulau mini interaktif. Gunakan tombol arah atau WASD untuk menggerakkan karakter, lalu tekan E di dekat terminal.');
+        player.x = 50; player.y = garden ? 84 : 54;
+        keys.clear(); touchKeys.clear();
+        showToast(garden ? 'Garden World: klik petak untuk tanam dan panen!' : 'Kembali ke Home Island.');
       }
 
       document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', event => { event.preventDefault(); openPanel(el.dataset.open); }));
@@ -807,6 +1067,7 @@
       document.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
       window.addEventListener('blur', () => { keys.clear(); touchKeys.clear(); });
       document.getElementById('interact-button').addEventListener('click', interact);
+      document.getElementById('mode-toggle').addEventListener('click', toggleGameMode);
       document.querySelectorAll('[data-direction]').forEach(button => {
         const dir = button.dataset.direction;
         button.addEventListener('pointerdown', event => { event.preventDefault(); button.setPointerCapture(event.pointerId); touchKeys.add(dir); });
@@ -814,6 +1075,11 @@
       });
       canvas.addEventListener('click', event => {
         const rect = canvas.getBoundingClientRect(), sx = event.clientX - rect.left, sy = event.clientY - rect.top;
+        if (gameMode === 'garden') {
+          const targetPlot = gardenPlots.map(plot => { const p=project(plot.x,plot.y); return {plot,distance:Math.hypot(sx-p.x,sy-p.y)}; }).sort((a,b)=>a.distance-b.distance)[0];
+          if (targetPlot && targetPlot.distance < Math.max(34,unit*9)) gardenInteract(targetPlot.plot);
+          return;
+        }
         const target = nodes.map(node => { const p = project(node.x,node.y); return { node, distance: Math.hypot(sx-p.x, sy-(p.y-unit*1.55)) }; }).sort((a,b) => a.distance-b.distance)[0];
         if (target && target.distance < Math.max(34,unit*1.5)) openPanel(target.node.id);
       });
